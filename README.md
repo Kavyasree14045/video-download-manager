@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+
 # StreamVault — Controlled Video Download Manager
 
 A full-stack internship project demonstrating authenticated video downloads, server-enforced daily quotas, subscription-based limits, and a user's download history.
@@ -208,8 +208,7 @@ Build command: `npm install`
 
 Start command: `npm start`
 
-After deployment, run the seed script once against the production database if you want the sample videos. Do not expose database credentials or JWT secrets in GitHub.
-=======
+After deployment, run the seed script once against the production database if you want the sample videos. Do not expose database credentials or JWT secrets in GitHub
 # video-download-manager
 A video download manager using Node.js, Express and MongoDB
->>>>>>> 50d89f04a7214e76b1197baa411d1d695bf9d93f
+
