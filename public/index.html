@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Video library with controlled daily downloads and download history.">
+  <title>StreamVault | Controlled Downloads</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">▶</span> StreamVault</a>
+    <nav><a href="#library">Video library</a><a href="#downloads">My downloads</a></nav>
+    <div class="account" id="accountArea"><button class="btn btn-outline" id="loginOpen">Log in</button><button class="btn btn-primary" id="registerOpen">Create account</button></div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">YOUR VIDEO LIBRARY</span>
+        <h1>Watch what you love.<br><span>Download responsibly.</span></h1>
+        <p>Explore videos and save them for later with clear, plan-based daily download limits.</p>
+        <a class="btn btn-primary hero-btn" href="#library">Explore videos <span>↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="play-card"><span>▶</span><small>YOUR NEXT FAVORITE</small></div><div class="art-label">STREAM · SAVE · REPEAT</div></div>
+    </section>
+
+    <section class="usage-panel" id="usagePanel">
+      <div><span class="eyebrow">YOUR PLAN</span><h2 id="planName">Sign in to see your plan</h2><p id="usageText">Create an account to track daily downloads.</p></div>
+      <div class="usage-meter"><div class="meter-top"><span>Daily downloads</span><strong id="usageCount">—</strong></div><div class="meter-track"><div id="usageBar"></div></div><small id="resetText">Free accounts include 1 download per UTC day.</small></div>
+      <button class="btn btn-dark" id="upgradeHint">View plans</button>
+    </section>
+
+    <section class="section" id="library">
+      <div class="section-heading"><div><span class="eyebrow">CURATED FOR YOU</span><h2>Video library</h2></div><span class="muted" id="videoCount">Loading videos…</span></div>
+      <div class="video-grid" id="videoGrid"><div class="loading">Loading video library…</div></div>
+    </section>
+
+    <section class="section downloads-section" id="downloads">
+      <div class="section-heading"><div><span class="eyebrow">YOUR SAVED COLLECTION</span><h2>My downloads</h2></div><span class="muted">Your latest 100 records</span></div>
+      <div id="historyList" class="history-list"><div class="empty-state">Log in to view your download history.</div></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">▶</span> StreamVault</a><span>Demo project · Only download content you own or are licensed to save.</span></footer>
+
+  <dialog id="authDialog">
+    <form method="dialog" class="dialog-close"><button aria-label="Close">×</button></form>
+    <span class="eyebrow" id="authEyebrow">WELCOME BACK</span><h2 id="authTitle">Log in</h2>
+    <form id="authForm" class="auth-form">
+      <label id="nameField">Name<input name="name" minlength="2" placeholder="Your name"></label>
+      <label>Email<input name="email" type="email" required placeholder="you@example.com"></label>
+      <label>Password<input name="password" type="password" minlength="8" required placeholder="At least 8 characters"></label>
+      <button class="btn btn-primary full" id="authSubmit">Log in</button>
+    </form>
+    <p class="form-note" id="authSwitch">New here? <button type="button" class="text-button" id="switchAuth">Create an account</button></p>
+    <p class="form-error" id="authError" role="alert"></p>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
